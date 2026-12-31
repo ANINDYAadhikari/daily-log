@@ -2,7 +2,7 @@ name: Daily log
 
 on:
   schedule:
-    - cron: "47 15 * * *"   # 9:17 PM India time
+    - cron: "17 5 * * *"   # 10:47 AM India time
   workflow_dispatch:
 
 permissions:
@@ -11,12 +11,14 @@ permissions:
 jobs:
   commit:
     runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Kolkata   # commits get the Indian date
     steps:
       - uses: actions/checkout@v4
 
       - name: Add a line, commit and push
         run: |
-          today=$(TZ=Asia/Kolkata date +"%Y-%m-%d %H:%M")
+          today=$(date +"%Y-%m-%d %H:%M")
           echo "- Automated entry: $today IST" >> log.md
           git config user.name "ANINDYAadhikari"
           git config user.email "135042588+ANINDYAadhikari@users.noreply.github.com"
